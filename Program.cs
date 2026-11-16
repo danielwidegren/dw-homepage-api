@@ -62,7 +62,7 @@ app.MapGet("/play/{filename}", async (string filename) =>
 
     var blobStream = await blobClient.OpenReadAsync();
     var mimeType = "audio/wav";
-    return Results.File(blobStream, contentType: mimeType, fileDownloadName: filename);
+    return Results.File(blobStream, contentType: mimeType, fileDownloadName: filename, enableRangeProcessing: true);
 })
 .WithName("playFile");
 
