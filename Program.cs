@@ -10,6 +10,17 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddSingleton(new SongService());
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Angular", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:4200")
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -20,6 +31,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("Angular");
 
 app.MapGet("/songs", (SongService songService) =>
 {
@@ -66,29 +78,19 @@ app.MapGet("/play/{filename}", async (string filename) =>
 })
 .WithName("playFile");
 
-// app.MapGet("/play/{filename}", (string filename) =>
-// {
-//     // Sanitize filename.
-//     if (Path.GetFileName(filename) != filename)
-//     {
-//         return Results.BadRequest("Invalid filename.");
-//     }
-//     var basePath = Path.Combine(app.Environment.ContentRootPath, "files");
-//     var path = Path.GetFullPath(Path.Combine(basePath, filename));
-//     // Check for path traversal.
-//     if (!path.StartsWith(basePath))
-//     {
-//         return Results.BadRequest("Invalid filename.");
-//     }
-//     if (!File.Exists(path))
-//     {
-//         return Results.NotFound("Song not found.");
-//     }
-//     var stream = new FileStream(path, FileMode.Open, FileAccess.Read);
-//     var mimeType = "audio/wav";
-//     return Results.File(path, contentType: mimeType, fileDownloadName: filename);
-// })
-// .WithName("playFile");
+app.MapPost("/contact", (ContactRequest request) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Email))
+    {
+        return Results.BadRequest("Email is required.");
+    }
 
+    if (string.IsNullOrWhiteSpace(request.Message))
+    {
+        return Results.BadRequest("Message is required.");
+    }
+
+    return Results.Ok();
+});
 
 app.Run();

@@ -3,7 +3,7 @@
 GET {{dw_homepage_api_HostAddress}}/songs/
 Accept: application/json
 
-GET {{dw_homepage_api_HostAddress}}/weatherforecast/
-Accept: audio/wav
+POST {{dw_homepage_api_HostAddress}}/contact/
+Accept: application/json
 
 ###
