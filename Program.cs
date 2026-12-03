@@ -1,6 +1,8 @@
 using Azure.Identity;
 using Azure.Storage.Blobs;
 using dw_homepage_api;
+using Azure.Communication.Email;
+using Azure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,14 +48,14 @@ app.MapGet("/songs", (SongService songService) =>
 })
 .WithName("GetSongs");
 
-var connectionString = builder.Configuration["BlobConnectionString"];
+var blobConnectionString = builder.Configuration["BlobConnectionString"];
 
 app.MapGet("/play/{filename}", async (string filename) =>
 {
     BlobClient? blobClient = null;
     if (app.Environment.IsDevelopment())
     {
-        blobClient = new BlobContainerClient(connectionString, "music1").GetBlobClient(filename);
+        blobClient = new BlobContainerClient(blobConnectionString, "music1").GetBlobClient(filename);
     }
     else
     {
@@ -78,6 +80,22 @@ app.MapGet("/play/{filename}", async (string filename) =>
 })
 .WithName("playFile");
 
+string? emailServiceConnectionString, emailSenderAddress, emailRecipient;
+if (app.Environment.IsDevelopment())
+{
+    emailServiceConnectionString = builder.Configuration["CommunicationConnectionString"];
+    emailSenderAddress = builder.Configuration["EmailSenderAddress"];
+    emailRecipient = builder.Configuration["EmailRecipient"];
+} 
+else
+{
+    emailServiceConnectionString = builder.Configuration["ACS_CONNECTION_STRING"];
+    emailSenderAddress = builder.Configuration["ACS_EMAIL_SENDER_ADDRESS"];
+    emailRecipient = builder.Configuration["ACS_EMAIL_RECIPIENT"];
+}
+
+var emailClient = new EmailClient(emailServiceConnectionString);
+
 app.MapPost("/contact", (ContactRequest request) =>
 {
     if (string.IsNullOrWhiteSpace(request.Email))
@@ -89,6 +107,29 @@ app.MapPost("/contact", (ContactRequest request) =>
     {
         return Results.BadRequest("Message is required.");
     }
+
+    var emailMessage = new EmailMessage(
+        senderAddress: emailSenderAddress,
+        content: new EmailContent("Test Email")
+        {
+            PlainText = @"Hello world via email.",
+            Html = @"
+            <html>
+                <body>
+                    <h1>
+                        Hello world via email.
+                    </h1>
+                </body>
+            </html>"
+        },
+        recipients: new EmailRecipients(
+        [
+            new EmailAddress(emailRecipient)
+        ]));
+        
+    EmailSendOperation emailSendOperation = emailClient.Send(
+        WaitUntil.Completed,
+        emailMessage);
 
     return Results.Ok();
 });

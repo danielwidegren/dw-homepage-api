@@ -31,10 +31,13 @@ The requied access role to read the audio file blobs is "Storage Blob Data Reade
 #### Connection string for development
 The blob storage connection string is available in Azure via Storage account > Security + networking > Access keys.
 
-#### Development environment blob storage secret
+#### Development environment blob storage and communication services secret
 ## dotnet user-secrets
 * `dotnet user-secrets init` - generates id for user secrets in project.
-* `dotnet user-secrets set "BlobConnectionString" "<secret value>"` - stores the secret.
+* `dotnet user-secrets set "BlobConnectionString" "<secret value>"` - stores the secret (connection string in this case).
+* `dotnet user-secrets set "CommunicationConnectionString" "<secret value>"` - stores the secret (connection string in this case).
+* `dotnet user-secrets set "EmailSenderAddress" "<secret value>"` - stores the secret (email address in this case).
+* `dotnet user-secrets set "EmailRecipient" "<secret value>"` - stores the secret (email address in this case).
 
 ## SSH
 ### Lägga till nyckel (i powershell)
