@@ -35,6 +35,20 @@ The blob storage connection string is available in Azure via Storage account > S
 ## dotnet user-secrets
 * `dotnet user-secrets init` - generates id for user secrets in project.
 * `dotnet user-secrets set "BlobConnectionString" "<secret value>"` - stores the secret (connection string in this case).
+
+### Email sending
+Emails are sent via Azure Commmunication Services (retiring in 2028).
+
+#### Domain for sender
+The sender of the email is a domain setup in Azure.
+
+#### Environment variables for production
+Environment variables for email connection string, sender address and recipient are added in the App Service for this API in Azure. Go to the App Service then Settings > Environment variables.
+* ACS_CONNECTION_STRING
+* ACS_EMAIL_SENDER_ADDRESS
+* ACS_EMAIL_RECIPIENT
+
+#### Development communication services secrets
 * `dotnet user-secrets set "CommunicationConnectionString" "<secret value>"` - stores the secret (connection string in this case).
 * `dotnet user-secrets set "EmailSenderAddress" "<secret value>"` - stores the secret (email address in this case).
 * `dotnet user-secrets set "EmailRecipient" "<secret value>"` - stores the secret (email address in this case).
