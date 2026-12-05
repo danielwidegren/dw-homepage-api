@@ -110,17 +110,9 @@ app.MapPost("/contact", (ContactRequest request) =>
 
     var emailMessage = new EmailMessage(
         senderAddress: emailSenderAddress,
-        content: new EmailContent("Test Email")
+        content: new EmailContent($"Contact form message from {request.Email}")
         {
-            PlainText = @"Hello world via email.",
-            Html = @"
-            <html>
-                <body>
-                    <h1>
-                        Hello world via email.
-                    </h1>
-                </body>
-            </html>"
+            PlainText = $"From: {request.Email}\n\n{request.Message}"
         },
         recipients: new EmailRecipients(
         [
