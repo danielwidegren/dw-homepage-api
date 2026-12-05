@@ -14,6 +14,10 @@
 ## Rebuild packages
 `dotnet restore`
 
+## CORS
+Allowed origins are set via a string set in dotnet secrets for development and in Azure environment variables for deployed version. Multiple addresses should be separated by a comma.
+* `dotnet user-secrets set "AllowedOrigins" "<secret value>"` - stores the secret (origins string in this case).
+
 ## Azure
 https://portal.azure.com/#home
 

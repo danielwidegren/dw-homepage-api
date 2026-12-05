@@ -17,7 +17,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("Angular", policy =>
     {
         policy
-            .WithOrigins("http://localhost:4200")
+            .WithOrigins((builder.Configuration["AllowedOrigins"] ?? "").Split(","))
             .AllowAnyMethod()
             .AllowAnyHeader();
     });
@@ -29,7 +29,6 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    builder.Configuration.AddUserSecrets<Program>();
 }
 
 app.UseHttpsRedirection();
