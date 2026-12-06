@@ -10,7 +10,7 @@ namespace dw_homepage_api
                     "In Hard Luck Together",
                     "Daniel Widegren",
                     "Recorded on the 23rd of September 2026",
-                    ["dw-0926-1.jpg"] 
+                    ["dw-0926-2.jpg"] 
                 )
             ];
         }
@@ -83,38 +83,6 @@ namespace dw_homepage_api
                     "Originally by The Band",
                     "230926-strawberry.wav"
                 ),
-                // new(
-                //     "Magnolia Blues",
-                //     "Daniel Widegren",
-                //     "Session 15/07/25 - Charley Patton",
-                //     1,
-                //     "Originally by Charley Patton",
-                //     "150725-magnolia-blues.wav"
-                // ),
-                // new(
-                //     "Hammer Blues",
-                //     "Daniel Widegren",
-                //     "Session 15/07/25 - Charley Patton",
-                //     1,
-                //     "Originally by Charley Patton",
-                //     "150725-hammer-blues.wav"
-                // ),
-                // new(
-                //     "Tom Rushen Blues",
-                //     "Daniel Widegren",
-                //     "Session 15/07/25 - Charley Patton",
-                //     1,
-                //     "Originally by Charley Patton",
-                //     "150725-tom-rushen-blues.wav"
-                // ),
-                // new(
-                //     "Bird Nest Bound",
-                //     "Daniel Widegren",
-                //     "Session 15/07/25 - Charley Patton",
-                //     1,
-                //     "Originally by Charley Patton",
-                //     "150725-bird-nest-bound.wav"
-                // ),
             ];
         }
     }
