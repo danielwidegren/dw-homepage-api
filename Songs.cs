@@ -9,7 +9,8 @@ namespace dw_homepage_api
                 new Release(
                     "In Hard Luck Together",
                     "Daniel Widegren",
-                    "Recorded on the 23rd of September 2026",
+                    "2026-11-19",
+                    "Recorded on the 23rd of September 2026.",
                     ["dw-0926-2.jpg"] 
                 )
             ];
@@ -98,11 +99,12 @@ namespace dw_homepage_api
         public string FileName { get; } = fileName;
     }
 
-    public class Release(string name, string artist, string information, string[] images)
+    public class Release(string name, string artist, string date, string information, string[] images)
     {
 
         public string Name { get; } = name;
         public string Artist { get; } = artist;
+        public string Date { get; } = date;
         public string Information { get; } = information;
         public string[] Images { get; } = images;
     }
