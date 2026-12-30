@@ -11,7 +11,7 @@ namespace dw_homepage_api
                     "Daniel Widegren",
                     "2026-11-19",
                     "Recorded on the 23rd of September 2026.",
-                    ["dw-0926-2.jpg"] 
+                    ["dw-0926-2"] 
                 )
             ];
         }
